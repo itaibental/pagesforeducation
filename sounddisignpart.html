@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מעצב פס קול - עקרונות והנחיות</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Rubik for clean, modern Hebrew typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Rubik', sans-serif;
+            background-color: #f4f7f9;
+        }
+        
+        /* Custom wave pattern for the header */
+        .header-bg {
+            background-color: #0f172a;
+            background-image: url("data:image/svg+xml,%3Csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,50 C150,100 250,0 400,50 C550,100 650,0 800,50 C950,100 1050,0 1200,50 L1200,100 L0,100 Z' fill='rgba(255,255,255,0.03)'/%3E%3Cpath d='M0,70 C150,120 250,20 400,70 C550,120 650,20 800,70 C950,120 1050,20 1200,70 L1200,100 L0,100 Z' fill='rgba(255,255,255,0.05)'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding-inline-start: 1.5rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.6;
+        }
+        
+        /* Hiding the literal bullet character to replace it with a cleaner CSS one, 
+           but keeping the text exactly as requested */
+        .bullet-content::first-letter {
+            /* Targeting the literal bullet if it starts the text */
+            color: transparent;
+            font-size: 0;
+        }
+
+        .bullet-list li::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 0.6rem;
+            width: 8px;
+            height: 8px;
+            background-color: #3b82f6; /* Blue dot */
+            border-radius: 50%;
+        }
+
+        .track-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .track-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+    <!-- Main Document Container -->
+    <main class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+        
+        <!-- Header Section -->
+        <header class="header-bg text-white relative px-8 py-12 text-center border-b-4 border-blue-500 overflow-hidden">
+            <!-- Decorative Background Icons -->
+            <div class="absolute inset-0 pointer-events-none flex justify-between items-center opacity-[0.07] px-4 md:px-12">
+                <!-- Recording / On-set icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="transform -rotate-12 hidden sm:block">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                    <line x1="12" x2="12" y1="19" y2="22"></line>
+                    <line x1="8" x2="16" y1="22" y2="22"></line>
+                </svg>
+                <!-- Editing / Post-production icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="transform rotate-12 hidden sm:block">
+                    <line x1="4" x2="4" y1="21" y2="14"></line>
+                    <line x1="4" x2="4" y1="10" y2="3"></line>
+                    <line x1="12" x2="12" y1="21" y2="12"></line>
+                    <line x1="12" x2="12" y1="8" y2="3"></line>
+                    <line x1="20" x2="20" y1="21" y2="16"></line>
+                    <line x1="20" x2="20" y1="12" y2="3"></line>
+                    <line x1="1" x2="7" y1="14" y2="14"></line>
+                    <line x1="9" x2="15" y1="8" y2="8"></line>
+                    <line x1="17" x2="23" y1="16" y2="16"></line>
+                </svg>
+            </div>
+            
+            <div class="relative z-10">
+                <!-- Ministry & Year Info -->
+                <div class="flex justify-between items-center text-sm font-medium text-slate-300 mb-6">
+                    <span>משרד החינוך הפיקוח על מגמות טכנולוגיות תקשורת</span>
+                    <span>שנה"ל תשפ"ז 2026 2027</span>
+                </div>
+                
+                <!-- Main Title -->
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight drop-shadow-md">
+                    מעצב/ת פס קול <span class="text-blue-400 font-light px-2">|</span> פרויקט גמר 5 יח״ל – בלבד !
+                </h1>
+                
+                <!-- Subtitle Badges -->
+                <div class="inline-flex items-center justify-center space-x-4 space-x-reverse mb-6">
+                    <span class="bg-blue-600/30 border border-blue-400/50 text-blue-100 px-4 py-1.5 rounded-full text-lg tracking-wide">
+                        עלילתי
+                    </span>
+                    <span class="text-slate-400 font-light text-xl">|</span>
+                    <span class="bg-blue-600/30 border border-blue-400/50 text-blue-100 px-4 py-1.5 rounded-full text-lg tracking-wide">
+                        דוקומנטרי
+                    </span>
+                </div>
+                
+                <!-- Document Purpose -->
+                <p class="text-xl md:text-2xl font-light text-slate-200 mt-2">
+                    מסמך עקרונות והנחיות לתלמידים ולצוות ההוראה – דרישות סף ומדדי הערכה
+                </p>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        <div class="p-8 md:p-12 space-y-12">
+            
+            <!-- Section 1: What it is not -->
+            <section>
+                <h2 class="text-2xl font-bold text-red-600 flex items-start mb-6 pb-2 border-b border-slate-100">
+                    <span class="text-3xl ml-3 mt-1">⛔</span>
+                    <div class="flex flex-col">
+                        <span>מה התפקיד איננו?</span>
+                        <span class="text-base text-red-400 font-medium mt-1 leading-snug">(אי-עמידה בתנאים אלה תוביל לפסילת ההגשה בבגרות)</span>
+                    </div>
+                </h2>
+                <ul class="bullet-list text-slate-700 text-lg">
+                    <li><span class="bullet-content">• <strong>לא מי שמחזיק את הבום או מפעיל מקליט:</strong> נוכחות פיזית בסט או עזרה טכנית ללא אחריות מלאה, ניטור סאונד ועיצוב אינן נחשבות למילוי תפקיד ברמת 5 יח"ל.</span></li>
+                    <li><span class="bullet-content">• <strong>לא מי שמגיע לסירוגין על הסט:</strong> התפקיד דורש רציפות, נוכחות מלאה, מעורבות שוטפת ושליטה בכל שלבי ההפקה.</span></li>
+                    <li><span class="bullet-content">• <strong>לא מי שלא יודע לנמק את הבחירות שלו:</strong> חובה לבצע בחירות מושכלות ומנומקות מבחינה קולנועית, סגנונית ודרמטית.</span></li>
+                    <li><span class="bullet-content">• <strong>לא טכנאי ניקוי רעשים או ווליום:</strong> איזון עוצמות או שימוש באפקט ניקוי אינם עיצוב פסקול; נדרש קונספט אמנותי ובניית שכבות קול.</span></li>
+                    <li><span class="bullet-content">• <strong>לא מלחין או נגן:</strong> אין דרישה להלחין מוזיקה מקורית – הדרישה היא בחירה, עריכה, שילוב והתאמה מדויקת של מוזיקה קיימת כחוק.</span></li>
+                </ul>
+            </section>
+
+            <!-- Section 2: Tracks (Grid layout replacing table) -->
+            <section>
+                <h2 class="text-2xl font-bold text-slate-800 flex items-center mb-6 pb-2 border-b border-slate-100">
+                    <span class="text-3xl ml-3">🧭</span>
+                    שני מסלולי היבחנות לבחירה
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                    <!-- Track A -->
+                    <div class="track-card bg-slate-50 border border-slate-200 rounded-xl p-6 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-16 h-1 bg-blue-500"></div>
+                        <h3 class="font-bold text-xl text-blue-900 mb-4 pb-3 border-b border-slate-200">
+                            מסלול א׳: הקלטת שטח + עיצוב בפוסט
+                        </h3>
+                        <ul class="text-slate-700 space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-blue-500 ml-2 font-bold">•</span>
+                                <span>היבחנות על סרט גמר אחד בלבד.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-500 ml-2 font-bold">•</span>
+                                <span>אחריות מלאה על הקלטת הדיאלוג והשטח בימי הצילום (טסטים, Room Tone, מיקרופונים, Sound Script).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-blue-500 ml-2 font-bold">•</span>
+                                <span>עריכה ועיצוב מלא של פסקול הסרט בפוסט-פרודקשן.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Track B -->
+                    <div class="track-card bg-slate-50 border border-slate-200 rounded-xl p-6 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-16 h-1 bg-indigo-500"></div>
+                        <div class="mb-4 pb-3 border-b border-slate-200">
+                            <h3 class="font-bold text-xl text-indigo-900">
+                                מסלול ב׳: עיצוב בפוסט-פרודקשן בלבד
+                            </h3>
+                            <h4 class="text-base font-semibold text-indigo-600 mt-1">ללא הקלטה בימי הצילומים.</h4>
+                        </div>
+                        <ul class="text-slate-700 space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-indigo-500 ml-2 font-bold">•</span>
+                                <span class="font-semibold text-indigo-900 bg-indigo-100/50 px-1.5 py-0.5 rounded">דורש עבודה ועיצוב פסקול על יותר מסרט גמר אחד (בהתאם להנחיות הפיקוח).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-indigo-500 ml-2 font-bold">•</span>
+                                <span>הובלה בלעדית של עריכת הדיאלוג, יצירת שכבות קול (Foley, ambience, room tone), שילוב מוזיקה ומיקס.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Practical Expectations -->
+            <section>
+                <h2 class="text-2xl font-bold text-slate-800 flex items-center mb-6 pb-2 border-b border-slate-100">
+                    <span class="text-3xl ml-3">✔️</span>
+                    מה מצופה ממך בפועל? (חובת הוכחה מקצועית)
+                </h2>
+                <ul class="bullet-list text-slate-700 text-lg">
+                    <li><span class="bullet-content">• <strong>תכנון ופרה-פרודקשן:</strong> קריאת תסריט, גיבוש קונספט סאונד מול הבמאי/ת, ניתוח 3 מקורות השראה בתיק ההפקה, ודו״ח סיור לוקיישן סאונד (רעשי רקע, Room Tone, אקוסטיקה).</span></li>
+                    <li><span class="bullet-content">• <strong>צילומים (מסלול א׳):</strong> אחריות לבדיקת ההקלטה בפעל ותקינות (אזניות), פתרון בעיות בזמן אמת, הקלטת Room Tone ואווירה (Ambience), וניהול Sound Script מסודר.</span></li>
+                    <li><span class="bullet-content">• <strong>עריכה ומיקס (פוסט):</strong> עריכת וסנכרון דיאלוג, יצירת שכבות סאונד מרובות – אפקטים, פולי (Foley), אווירות ומעברים, שילוב מוזיקה וביצוע מיקס סופי מאוזן.</span></li>
+                    <li><span class="bullet-content">• <strong>שליטה ונימוק בבגרות:</strong> שליטה מוחלטת במושגים מקצועיים ויכולת לנמק בצורה מעמיקה ומושכלת כל בחירה אמנותית וטכנית שבוצעה בסרט.</span></li>
+                </ul>
+            </section>
+
+            <!-- Section 4: What is presented -->
+            <section>
+                <h2 class="text-2xl font-bold text-slate-800 flex items-center mb-6 pb-2 border-b border-slate-100">
+                    <span class="text-3xl ml-3">🎓</span>
+                    מה מציגים לבוחן/ת בבחינה?
+                </h2>
+                <ul class="bullet-list text-slate-700 text-lg">
+                    <li><span class="bullet-content">• <strong>קטעים מייצגים:</strong> הקרנת סצנות מפתח מהסרט המוגמר שבהן עבודת עיצוב הפסקול באה לידי ביטוי מובהק.</span></li>
+                    <li><span class="bullet-content">• <strong>פירוק שכבות סאונד (Stems):</strong> השמעת ערוצים מופרדים מול הבוחן/ת (דיאלוג נקי, פולי/אפקטים, מוזיקה, אווירה) להדגמת הבנייה הצלילית.</span></li>
+                    <li><span class="bullet-content">• <strong>רפלקציה השוואתית - לפני / אחרי:</strong> הדגמת בעיית סאונד מחומרי הגלם המקוריים והאופן שבו היא נפתרה בעריכה ובמיקס.</span></li>
+                    <li><span class="bullet-content">• <strong>שותפות (בחלקים הרלוונטיים לתפקיד) בתיק ההפקה הצוותי :</strong> דו"ח לוקיישן, ניתוח 3 השראות, תיעוד כלי AI (אם נעשה שימוש) ומשוב סיכום אישי מנומק.</span></li>
+                    <li><span class="bullet-content">• <strong>בנוסף :</strong> שליטה במושגי יסוד מעולם הסאונד : דיסטורשיין (Distortion), צליל דיאגטי (Diegetic Sound), צליל חוץ-דיאגטי (Non-Diegetic Sound), פוליס (Foley), אפקטים קוליים (Sound Effects), אמביאנס (Ambience / Room Tone), דיאלוג וסינק (Dialogue & Sync), דיבוב/וויסאובר (ADR / Voice-over), מיקס (Mixing) וכיוצ"ב.</span></li>
+                </ul>
+            </section>
+
+            <!-- Important Notice Section -->
+            <section class="bg-amber-50/80 border-r-4 border-amber-500 p-6 sm:p-8 rounded-l-xl shadow-sm mt-10">
+                <div class="flex items-start">
+                    <div class="flex-shrink-0 ml-4 mt-1">
+                        <svg class="h-8 w-8 text-amber-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-bold text-amber-800 mb-2">לתשומת לב:</h4>
+                        <p class="text-amber-900 leading-relaxed font-medium text-lg">
+                            תפקיד 5 מחייב אישור של המדריך המחוזי. טופס הבקשה הרשמי מצורף כאן בתחתית מסמך ההנחיות ומופיע גם בתיק ההפקה. יש להעבירו למדריך המחוזי לקבלת אישור, ולאחר מכן לצרפו מחדש לתיק. על הבוחן, במעמד הבחינה, לוודא שהאישור ניתן כנדרש על מנת לאפשר את בחינת התלמיד/ה בתפקיד זה.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Formal Approval Form Section -->
+            <div class="mt-16 pt-12 border-t-4 border-dashed border-slate-300">
+                <div class="bg-white border-2 border-slate-200 rounded-xl p-8 md:p-12 shadow-sm">
+                    
+                    <!-- Form Header -->
+                    <div class="text-center mb-8 pb-6 border-b border-slate-300">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-2">טופס אישור תפקיד חמישי – מעצב פס קול</h2>
+                        <p class="text-slate-600 font-medium">משרד החינוך | המינהל למדע ולטכנולוגיה | הפיקוח על מגמת טכנולוגיות תקשורת</p>
+                        <p class="text-slate-500 mt-1">שנת הלימודים תשפ״ז 2026-2027</p>
+                    </div>
+
+                    <!-- Form Intro & Background -->
+                    <div class="space-y-4 mb-8 text-slate-700">
+                        <p class="font-medium bg-blue-50 text-blue-900 p-3 rounded">
+                            מסמך זה מיועד לרכזי מגמות הפקות הקולנוע להגשת בקשה פרטנית לאישור שילובו של תפקיד חמישי מעצב פס קול במסגרת הפקות הסרטים של התלמידים.
+                        </p>
+                        
+                        <h3 class="font-bold text-lg text-slate-800 mt-6">רקע על תפקיד מעצב פס הקול בסרט:</h3>
+                        <p>
+                            תפקיד מעצב פס הקול (Sound Designer) הוא מרכיב מרכזי וקריטי ביצירה הקולנועית, המשפיע באופן ישיר על החוויה הרגשית, האמנותית והדרמטית של הצופה בסרט. בניגוד לעורך סאונד טכני, מעצב פס הקול אחראי על בניית העולם האקוסטי של הסרט מאפס ועד לתוצאה הסופית.
+                        </p>
+
+                        <h3 class="font-bold text-lg text-slate-800 mt-4">תחומי האחריות המרכזיים של מעצב פס הקול המעודכנים להנחיות:</h3>
+                        <ul class="list-disc list-inside space-y-2 pl-4">
+                            <li>בניית הקונספט האקוסטי והשפה הקולית של הסרט בהתאמה לחזון הבימוי והתסריט.</li>
+                            <li>ניהול ובקרה על הקלטת הסאונד באתרי הצילום והבטחת איכות חומרי הגלם הקוליים <span class="font-semibold text-blue-700">(רלוונטי למסלול א')</span>.</li>
+                            <li>הובלה בלעדית של עריכת הדיאלוג, יצירת שכבות קול ועיצוב פס הקול בפוסט-פרודקשן ליותר מסרט גמר אחד, ללא הקלטת שטח <span class="font-semibold text-indigo-700">(רלוונטי למסלול ב')</span>.</li>
+                            <li>תכנון ועיצוב אפקטים קוליים (Foley), יצירת נופים קוליים ייחודיים (Soundscapes) ובחירת מוסיקת רקע או פסקול מקורי.</li>
+                            <li>עריכת סאונד מלאה, סינכרון מדויק, איזון עוצמות (Mixing) ומיקס סופי של כלל ערוצי הקול (דיאלוגים, אפקטים ומוסיקה) לסטנדרט מקצועי.</li>
+                        </ul>
+
+                        <p class="font-semibold text-red-600 mt-4 text-sm">
+                            * שיבוץ תפקיד זה בקבוצת ההפקה מותנה באופן מוחלט באישור מוקדם של המדריך/ה המחוזי/ת, וזאת על מנת להבטיח את היתכנות הפרויקט, עמידה בסטנדרטים הפדגוגיים וחלוקת עומסים נכונה בין חברי צוות ההפקה.
+                        </p>
+                    </div>
+
+                    <!-- Fillable Fields -->
+                    <div class="border border-slate-300 rounded-lg p-6 bg-slate-50 space-y-6">
+                        <h3 class="font-bold text-lg text-slate-800 border-b border-slate-300 pb-2 mb-4">פרטי הבקשה והתחייבות</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex items-center space-x-2 space-x-reverse">
+                                <label class="font-semibold text-slate-700 whitespace-nowrap">שם התלמיד המיועד לתפקיד:</label>
+                                <div class="border-b border-slate-400 flex-grow h-6"></div>
+                            </div>
+                            <div class="flex items-center space-x-2 space-x-reverse">
+                                <label class="font-semibold text-slate-700 whitespace-nowrap">שם הסרט / הפרויקט:</label>
+                                <div class="border-b border-slate-400 flex-grow h-6"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-6 space-x-reverse mt-2">
+                            <label class="font-semibold text-slate-700 whitespace-nowrap">מסלול היבחנות מבוקש:</label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="track" class="form-radio text-blue-600 h-4 w-4">
+                                <span class="mr-2">מסלול א׳ (הקלטת שטח + עיצוב בפוסט)</span>
+                            </label>
+                            <label class="inline-flex items-center">
+                                <input type="radio" name="track" class="form-radio text-indigo-600 h-4 w-4">
+                                <span class="mr-2">מסלול ב׳ (עיצוב בפוסט-פרודקשן בלבד)</span>
+                            </label>
+                        </div>
+
+                        <div class="mt-4">
+                            <label class="font-semibold text-slate-700 block mb-2">פירוט תחומי האחריות של התלמיד בפרויקט (יש לפרט בהתאם למסלול שנבחר):</label>
+                            <div class="border-b border-slate-400 h-8"></div>
+                            <div class="border-b border-slate-400 h-8"></div>
+                            <div class="border-b border-slate-400 h-8"></div>
+                        </div>
+
+                        <div class="mt-6">
+                            <h4 class="font-bold text-slate-800">התחייבות התלמיד:</h4>
+                            <p class="text-slate-700 text-sm mt-1 mb-4">
+                                הריני מתחייב/ת לבצע את כל תחומי האחריות המפורטים לעיל ברמה המקצועית הגבוהה ביותר, לקחת חלק פעיל בכל שלבי ההפקה <span class="font-semibold">(טרום הפקה, צילומים ופוסט-פרודקשן - בהתאם למסלול הנבחר)</span>, ולעבוד בשיתוף פעולה מלא עם צוות ההפקה והבמאי.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="flex items-center space-x-2 space-x-reverse">
+                                    <label class="text-slate-700 whitespace-nowrap">חתימת התלמיד/ה:</label>
+                                    <div class="border-b border-slate-400 flex-grow h-6"></div>
+                                </div>
+                                <div class="flex items-center space-x-2 space-x-reverse">
+                                    <label class="text-slate-700 whitespace-nowrap">תאריך:</label>
+                                    <div class="border-b border-slate-400 flex-grow h-6 w-32"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Signatures Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                        <!-- Coordinator -->
+                        <div class="border border-slate-300 rounded-lg p-5">
+                            <h4 class="font-bold text-slate-800 mb-2">אישור רכז/ת המגמה</h4>
+                            <p class="text-sm text-slate-600 mb-4">אני מאשר/ת את הגשת הבקשה לאישור תפקיד חמישי מעצב פס קול להפקה זו, ומאשר/ת כי התלמיד מתאים לתפקיד.</p>
+                            <div class="space-y-4">
+                                <div class="flex items-center space-x-2 space-x-reverse">
+                                    <label class="text-slate-700 text-sm whitespace-nowrap">שם הרכז/ת:</label>
+                                    <div class="border-b border-slate-400 flex-grow h-4"></div>
+                                </div>
+                                <div class="flex items-center space-x-2 space-x-reverse">
+                                    <label class="text-slate-700 text-sm whitespace-nowrap">חתימה:</label>
+                                    <div class="border-b border-slate-400 flex-grow h-4"></div>
+                                </div>
+                                <div class="flex items-center space-x-2 space-x-reverse">
+                                    <label class="text-slate-700 text-sm whitespace-nowrap">תאריך:</label>
+                                    <div class="border-b border-slate-400 flex-grow h-4 w-24"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Instructor -->
+                        <div class="border border-blue-300 bg-blue-50/30 rounded-lg p-5">
+                            <h4 class="font-bold text-blue-900 mb-2">אישור המדריך/ה המחוזי/ת</h4>
+                            <div class="flex items-center space-x-4 space-x-reverse mb-4">
+                                <span class="text-sm text-slate-700">הבקשה נבחנה:</span>
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" class="form-checkbox text-green-600 h-4 w-4 rounded-sm border-slate-400">
+                                    <span class="mr-2 font-medium text-green-700">מאושר</span>
+                                </label>
+                                <label class="inline-flex items-center">
+                                    <input type="checkbox" class="form-checkbox text-red-600 h-4 w-4 rounded-sm border-slate-400">
+                                    <span class="mr-2 font-medium text-red-700">דחוי</span>
+                                </label>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="text-slate-700 text-sm block mb-1">הערות המדריך/ה:</label>
+                                    <div class="border-b border-slate-400 w-full h-4"></div>
+                                    <div class="border-b border-slate-400 w-full h-6"></div>
+                                </div>
+                                <div class="flex items-center space-x-2 space-x-reverse">
+                                    <label class="text-slate-700 text-sm whitespace-nowrap">שם המדריך/ה:</label>
+                                    <div class="border-b border-slate-400 flex-grow h-4"></div>
+                                </div>
+                                <div class="flex items-center justify-between space-x-4 space-x-reverse">
+                                    <div class="flex items-center space-x-2 space-x-reverse flex-grow">
+                                        <label class="text-slate-700 text-sm whitespace-nowrap">חתימה:</label>
+                                        <div class="border-b border-slate-400 flex-grow h-4"></div>
+                                    </div>
+                                    <div class="flex items-center space-x-2 space-x-reverse">
+                                        <label class="text-slate-700 text-sm whitespace-nowrap">תאריך:</label>
+                                        <div class="border-b border-slate-400 w-20 h-4"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-slate-50 border-t border-slate-200 p-8 text-center">
+            <p class="text-3xl font-bold text-slate-800 flex justify-center items-center gap-3">
+                בהצלחה 
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" x2="12" y1="19" y2="22"></line></svg>
+            </p>
+        </footer>
+
+    </main>
+</body>
+</html>
