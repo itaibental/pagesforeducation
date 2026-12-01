@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מן הרעיון אל המסך: תוכניית השתלמות מורי קולנוע</title>
+    <!-- Google Fonts: Heebo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heebo: ['Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        deepBg: '#081426',
+                        midBg: '#0f203c',
+                        cardBorder: '#1e3354',
+                        gold: '#f59e0b',
+                        goldLight: '#fbbf24',
+                        silver: '#cbd5e1',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: linear-gradient(160deg, #081426 0%, #0d1d36 50%, #0f203c 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        /* Subtle metallic text gradient for the main title matching the flyer */
+        .silver-heading {
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 55%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Active tab styling */
+        .tab-btn.active {
+            background-color: #f59e0b;
+            color: #081426;
+            border-color: #fbbf24;
+            font-weight: 700;
+        }
+
+        /* Print Styles: Clean, light, high-contrast layout showing all 3 days */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 10.5pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .silver-heading {
+                background: none !important;
+                -webkit-text-fill-color: #0f172a !important;
+                color: #0f172a !important;
+            }
+            .print-day-block {
+                display: block !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 1.5rem !important;
+            }
+            .print-card {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+                box-shadow: none !important;
+            }
+            .print-muted {
+                color: #334155 !important;
+            }
+            .print-gold {
+                color: #b45309 !important;
+            }
+            .print-break-row {
+                background: #f8fafc !important;
+                border-color: #e2e8f0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-deepBg">
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+        <!-- Section 1: Hero Header -->
+        <header class="print-card relative rounded-2xl bg-[#0d1c33]/80 backdrop-blur-md border border-cardBorder p-6 sm:p-8 shadow-2xl overflow-hidden">
+            <!-- Subtle ambient glow matching the flyer aesthetic -->
+            <div class="no-print pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-blue-500/10 blur-3xl rounded-full"></div>
+
+            <div class="relative z-10 text-center space-y-3">
+                <div class="text-xs sm:text-sm font-semibold tracking-wider text-silver/80 uppercase">
+                    1. תוכניית ההשתלמות
+                </div>
+                <h1 class="silver-heading text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                    מן הרעיון אל המסך: המהפכה בעריכת וידאו ובתיק ההפקה
+                </h1>
+                <p class="print-gold text-lg sm:text-xl font-bold text-goldLight">
+                    השתלמות מורי קולנוע: יצירה בעידן ה-AI
+                </p>
+
+                <!-- Quick Info Tags -->
+                <div class="pt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm">
+                    <span class="print-card px-3.5 py-1.5 rounded-full bg-[#132645]/90 border border-cardBorder text-slate-100 font-medium">
+                        19-21 בינואר 2027
+                    </span>
+                    <span class="print-card px-3.5 py-1.5 rounded-full bg-[#132645]/90 border border-cardBorder text-slate-100 font-medium">
+                        קמפוס בית יציב, באר שבע
+                    </span>
+                    <span class="print-card px-3.5 py-1.5 rounded-full bg-[#132645]/90 border border-gold/40 text-goldLight font-semibold">
+                        פתרון למידה במצפן: 210314
+                    </span>
+                    <span class="print-card px-3.5 py-1.5 rounded-full bg-[#132645]/90 border border-cardBorder text-slate-100 font-medium">
+                        30 שעות גמול
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section 2: Interactive Schedule Tabs & Days -->
+        <section aria-labelledby="schedule-heading" class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <h2 id="schedule-heading" class="text-xl sm:text-2xl font-extrabold text-white">
+                    2. לוחות זמנים מפורטים
+                </h2>
+                <button onclick="window.print()" type="button" class="no-print self-start sm:self-auto px-4 py-2 rounded-xl bg-[#132645] hover:bg-[#1a335c] border border-cardBorder text-sm font-semibold text-silver hover:text-white transition-colors cursor-pointer">
+                    הדפסת התוכנייה
+                </button>
+            </div>
+
+            <!-- Interactive Tabs Navigation -->
+            <div role="tablist" aria-label="בחירת יום בהשתלמות" class="no-print grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" role="tab" aria-selected="true" data-day="day1" class="tab-btn active px-4 py-3 rounded-xl border border-cardBorder bg-[#0d1c33]/80 text-silver hover:text-white hover:border-gold/50 text-sm sm:text-base font-medium transition-all cursor-pointer text-center">
+                    יום 1 - ג' 19/1
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-day="day2" class="tab-btn px-4 py-3 rounded-xl border border-cardBorder bg-[#0d1c33]/80 text-silver hover:text-white hover:border-gold/50 text-sm sm:text-base font-medium transition-all cursor-pointer text-center">
+                    יום 2 - ד' 20/1
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-day="day3" class="tab-btn px-4 py-3 rounded-xl border border-cardBorder bg-[#0d1c33]/80 text-silver hover:text-white hover:border-gold/50 text-sm sm:text-base font-medium transition-all cursor-pointer text-center">
+                    יום 3 - ה' 21/1
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-day="all" class="tab-btn px-4 py-3 rounded-xl border border-cardBorder bg-[#0d1c33]/80 text-silver hover:text-white hover:border-gold/50 text-sm sm:text-base font-medium transition-all cursor-pointer text-center">
+                    כל הימים יחד
+                </button>
+            </div>
+
+            <!-- Schedule Containers -->
+            <div id="schedule-wrapper" class="space-y-8">
+
+                <!-- DAY 1 -->
+                <div id="panel-day1" class="day-panel print-day-block space-y-3">
+                    <div class="flex items-center justify-between border-b border-cardBorder pb-2.5">
+                        <h3 class="print-gold text-lg sm:text-xl font-bold text-goldLight">
+                            יום 1: יום ג', 19/1/2027
+                        </h3>
+                        <span class="print-muted text-xs font-medium text-silver/80">פתיחה, מדיניות וקדם הפקה</span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">10:00</div>
+                            <div class="print-muted text-sm sm:text-base">הגעה, קפה וכיבוד קל</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">11:00</div>
+                            <div class="text-sm sm:text-base font-semibold text-white">פתיחה ונציגי מכללת קיי</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">11:15-12:30</div>
+                            <div class="space-y-1">
+                                <div class="text-sm sm:text-base font-bold text-white">דברי מפמ"ר, יוסי בר דוד</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    מדיניות משרד החינוך לשילוב AI, אתגרי הבגרות ומפת הדרכים, הדגמת דיאלוג AI ב-Claude מול דילמה.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">13:00</div>
+                            <div class="print-muted text-sm sm:text-base">ארוחת צהריים</div>
+                        </div>
+
+                        <!-- Break / Logistics -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">14:00</div>
+                            <div class="print-muted text-sm sm:text-base">חלוקת חדרים</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">15:00-17:00</div>
+                            <div class="space-y-1.5">
+                                <div class="text-sm sm:text-base font-bold text-white">קדם הפקה מונחית AI</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    תחנה 1 (לוגליין, עולם סיפור ודמויות), תחנה 2 (תסריט עד 3 עמודים וסיום).
+                                </p>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">16:00-17:00:</span> שוט ליסט ולוקיישנים (תחנה 3 בתיק).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">17:00</div>
+                            <div class="print-muted text-sm sm:text-base">הפסקת קפה</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">17:15-18:30</div>
+                            <div class="space-y-1">
+                                <div class="text-sm sm:text-base font-bold text-white">הקמת סביבת עבודה ב-Claude</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    התקנת סביבת עבודה והגדרת פרויקטים, סיור לוקיישנים מעשי בבית יציב.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">18:30</div>
+                            <div class="print-muted text-sm sm:text-base">ארוחת ערב</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">19:30-21:30</div>
+                            <div class="space-y-1.5">
+                                <div class="text-sm sm:text-base font-bold text-white">סדנת כלים מהירים (בחירה)</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    טיזר קצבי מחומרי ארכיון או סרטון תדמית / רילס למגמה.
+                                </p>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">21:00-21:30:</span> שיח עמיתים וגיבוש.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 2 -->
+                <div id="panel-day2" class="day-panel print-day-block hidden space-y-3">
+                    <div class="flex items-center justify-between border-b border-cardBorder pb-2.5">
+                        <h3 class="print-gold text-lg sm:text-xl font-bold text-goldLight">
+                            יום 2: יום ד', 20/1/2027
+                        </h3>
+                        <span class="print-muted text-xs font-medium text-silver/80">צילומי שטח, עריכה אוטונומית וגימור</span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">07:30-08:15</div>
+                            <div class="print-muted text-sm sm:text-base">ארוחת בוקר</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">08:30-11:00</div>
+                            <div class="space-y-1.5">
+                                <div class="text-sm sm:text-base font-bold text-white">תדריך יציאה לצילומים וצילומי שטח</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">09:00-10:00:</span> צילומי שטח מונחי שוט ליסט (סצנה עלילתית בכמה טייקים, תחנה 3; בחירה: פרזנטור או ראיון דוקו).
+                                </p>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">10:00-10:45:</span> בחירת טייק ומשחק (תחנה 4).
+                                </p>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">10:45-11:00:</span> גיבוי חומרי גלם וסדר בתיקיות.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">11:00</div>
+                            <div class="print-muted text-sm sm:text-base">הפסקת קפה</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">11:15-12:30</div>
+                            <div class="space-y-1">
+                                <div class="text-sm sm:text-base font-bold text-white">סדנת תוכן ממוקד לבחירה</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    אופציה א' (זיקוק ראיון גלם ארוך ב-AI וייצוא XML) או אופציה ב' (פרזנטור לרשתות, Jump-cuts).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">13:00</div>
+                            <div class="print-muted text-sm sm:text-base">ארוחת צהריים</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">15:00-17:00</div>
+                            <div class="space-y-1">
+                                <div class="text-sm sm:text-base font-bold text-white">עריכה אוטונומית (מ-Claude ל-Premiere)</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    הזנת גלם ודיון בפרומפטים, עריכת Claude (בחירת טייקים ומקצב), הפקת קובץ XML וטעינה ישירה לפרמייר, תיעוד החלטות עריכה (תחנה 5).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">17:00</div>
+                            <div class="print-muted text-sm sm:text-base">הפסקת קפה</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">17:15-18:30</div>
+                            <div class="space-y-1">
+                                <div class="text-sm sm:text-base font-bold text-white">ביקורת, גימור ופסקול (תחנה 6)</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    עבודה בפרמייר (תיקוני צבע, כתוביות), עיצוב פסקול, אפקטים ואיזון סאונד.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">18:30</div>
+                            <div class="print-muted text-sm sm:text-base">ארוחת ערב</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">19:30-21:30</div>
+                            <div class="space-y-1">
+                                <div class="text-sm sm:text-base font-bold text-white">חדר עריכה פתוח (מרתון לילי)</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    עבודה מונחית על הסרט, השלמת תוצרי הבחירה וסגירת תיק ההפקה.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 3 -->
+                <div id="panel-day3" class="day-panel print-day-block hidden space-y-3">
+                    <div class="flex items-center justify-between border-b border-cardBorder pb-2.5">
+                        <h3 class="print-gold text-lg sm:text-xl font-bold text-goldLight">
+                            יום 3: יום ה', 21/1/2027
+                        </h3>
+                        <span class="print-muted text-xs font-medium text-silver/80">סגירת תיק הפקה, הקרנות וסיכום</span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">07:30-08:15</div>
+                            <div class="print-muted text-sm sm:text-base">
+                                ארוחת בוקר ופינוי חדרים (פינוי חדרים והחזרת מפתחות עד השעה 08:00)
+                            </div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">08:30-10:00</div>
+                            <div class="space-y-1">
+                                <div class="text-sm sm:text-base font-bold text-white">סגירת תיק ההפקה לבגרות</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    תיעוד 6 החלטות ה-AI ונימוקיהן, ארגון חומרי הגשה, סגירת פרויקטים וייצוא סופי.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">10:00-10:30</div>
+                            <div class="print-muted text-sm sm:text-base">הפסקת קפה וכיבוד קל</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">10:30-11:00</div>
+                            <div class="text-sm sm:text-base font-semibold text-white">היערכות להקרנת התוצרים</div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">11:00-12:00</div>
+                            <div class="space-y-1">
+                                <div class="text-sm sm:text-base font-bold text-white">הקרנת תוצרים והגנה מקצועית</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    הקרנת סרטים עלילתיים ותוצרי בחירה, הצגת 2 דילמות קולנועיות ונימוקי הכרעה מול ה-AI מפי כל צוות.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Study -->
+                        <div class="print-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#102342]/80 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">12:00-12:30</div>
+                            <div class="space-y-1">
+                                <div class="text-sm sm:text-base font-bold text-white">סיכום, משוב והעברה להוראה</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    דיון בהטמעה בכיתות ומשימת המשך.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Break -->
+                        <div class="print-break-row flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-[#0a172b]/60 border border-cardBorder/60 px-4 py-3 text-slate-300">
+                            <div class="print-muted font-semibold text-sm sm:w-28 shrink-0 text-slate-400" dir="ltr">12:30</div>
+                            <div class="print-muted text-sm sm:text-base">ארוחת צהריים וסיום ההשתלמות</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: Important Details & Registration -->
+        <section aria-labelledby="info-heading" class="print-card rounded-2xl bg-[#0d1c33]/85 border border-cardBorder p-6 sm:p-8 space-y-6 shadow-xl">
+            <h2 id="info-heading" class="text-xl sm:text-2xl font-extrabold text-white border-b border-cardBorder pb-3">
+                3. פרטים חשובים ורישום
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Double Registration -->
+                <div class="space-y-3">
+                    <h3 class="print-gold text-base sm:text-lg font-bold text-goldLight">
+                        רישום כפול חובה
+                    </h3>
+                    <ol class="space-y-2.5 text-sm sm:text-base text-silver leading-relaxed list-decimal list-inside">
+                        <li>
+                            רישום במערכת מצפן (מספר פתרון למידה: <strong class="text-white print-muted">210314</strong>).
+                        </li>
+                        <li>
+                            רישום ותשלום דמי הרשמה בסך <strong class="text-white print-muted">350 ש"ח</strong> במערכת מכללת קיי.
+                        </li>
+                    </ol>
+                    <div class="no-print pt-2">
+                        <a href="https://my.kaye.ac.il/ex/registration/8008172" target="_blank" rel="noopener noreferrer" class="inline-block w-full sm:w-auto text-center px-6 py-3 rounded-xl bg-gold hover:bg-goldLight text-deepBg font-bold text-sm sm:text-base transition-colors shadow-md">
+                            מעבר לרישום ותשלום במכללת קיי
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Location & Logistics -->
+                <div class="space-y-3">
+                    <h3 class="print-gold text-base sm:text-lg font-bold text-goldLight">
+                        מיקום, קשר ומידע כללי
+                    </h3>
+                    <div class="space-y-2 text-sm sm:text-base text-silver leading-relaxed">
+                        <p><strong class="text-white print-muted">מיקום והגעה:</strong> בית יציב, רחוב העצמאות 79, באר שבע.</p>
+                        <p><strong class="text-white print-muted">אחראי קבוצה:</strong> טומי כהן.</p>
+                        <p><strong class="text-white print-muted">רשת אלחוטית:</strong> <span dir="ltr" class="font-mono text-white print-muted">wifi free</span> (ללא סיסמה).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-print pt-4 border-t border-cardBorder flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-xs text-silver/70">
+                    לתשומת לבך: חובה להשלים את שני שלבי הרישום מראש כתנאי להשתתפות ולקבלת הגמול.
+                </p>
+                <button onclick="window.print()" type="button" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-gold/60 text-goldLight hover:bg-gold hover:text-deepBg font-semibold text-sm transition-colors cursor-pointer">
+                    הדפסת עמוד זה
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Tab Switching Script -->
+    <script>
+        (function () {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const dayPanels = document.querySelectorAll('.day-panel');
+
+            function setActiveTab(selectedDay) {
+                // Update button states
+                tabButtons.forEach((btn) => {
+                    const isMatch = btn.getAttribute('data-day') === selectedDay;
+                    btn.classList.toggle('active', isMatch);
+                    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                });
+
+                // Show/hide panels
+                dayPanels.forEach((panel) => {
+                    if (selectedDay === 'all') {
+                        panel.classList.remove('hidden');
+                    } else {
+                        const isTarget = panel.id === 'panel-' + selectedDay;
+                        panel.classList.toggle('hidden', !isTarget);
+                    }
+                });
+            }
+
+            tabButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const day = btn.getAttribute('data-day');
+                    setActiveTab(day);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
