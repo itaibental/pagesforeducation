@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מן הרעיון אל המסך: המהפכה בעריכת וידאו ובתיק ההפקה</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Heebo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heebo: ['Heebo', 'sans-serif'],
+          },
+          colors: {
+            navyDeep: '#0a1526',
+            slateBtn: '#36414d',
+            slateBtnHover: '#43505e',
+            goldText: '#d6b68c',
+            orangeGlow: '#ff8c38',
+            orangeBorder: '#b57b4c',
+            orangeLabel: '#e89b5a',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom atmosphere, typography shadows, and lens blending */
+    html, body {
+      font-family: 'Heebo', sans-serif;
+      background-color: #060d18;
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .poster-shell {
+      background-color: #0a1526;
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(24, 52, 92, 0.45) 0%, rgba(10, 21, 38, 0.96) 55%, #07101e 100%);
+      box-shadow:
+        0 25px 60px -12px rgba(0, 0, 0, 0.85),
+        0 0 45px rgba(24, 64, 118, 0.22);
+    }
+
+    /* Seamless vignette fade around the cinema camera lens */
+    .lens-vignette {
+      background:
+        linear-gradient(180deg, rgba(10, 21, 38, 0.35) 0%, rgba(10, 21, 38, 0.15) 38%, rgba(10, 21, 38, 0.88) 84%, #0a1526 100%),
+        radial-gradient(ellipse 68% 58% at 50% 44%, rgba(10, 21, 38, 0) 42%, rgba(10, 21, 38, 0.85) 82%, #0a1526 100%);
+    }
+
+    /* Subtle AI matrix/HUD grid overlay inside lens center */
+    .ai-hud-grid {
+      background-image:
+        linear-gradient(to right, rgba(96, 165, 250, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(96, 165, 250, 0.14) 1px, transparent 1px);
+      background-size: 14px 14px;
+      mask-image: radial-gradient(circle at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 55%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 55%, transparent 72%);
+    }
+
+    /* Metallic silver-white 3D poster headline styling */
+    .hero-title-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #dbe2ea 55%, #b3becb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(3, 8, 18, 0.95)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.9));
+    }
+
+    .hero-title-secondary {
+      background: linear-gradient(180deg, #f8fafc 0%, #cfd8e3 65%, #aab6c5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(3, 8, 18, 0.96)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.92));
+    }
+
+    /* Glowing orange subtitle */
+    .orange-neon-glow {
+      color: #ff8c38;
+      text-shadow:
+        0 0 14px rgba(255, 140, 56, 0.55),
+        0 0 28px rgba(255, 120, 30, 0.35),
+        0 2px 6px rgba(4, 10, 20, 0.95);
+    }
+
+    /* Interactive Button Effects */
+    .btn-action {
+      border-radius: 14px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease,
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-action:active {
+      transform: translateY(0px) scale(0.99);
+    }
+
+    .btn-outline-custom {
+      border: 1.5px solid #b57b4c;
+      background-color: rgba(15, 28, 48, 0.6);
+      color: #e89b5a;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 0 14px rgba(232, 155, 90, 0.08);
+    }
+
+    .btn-outline-custom:hover {
+      background-color: rgba(24, 42, 70, 0.85);
+      border-color: #e89b5a;
+      box-shadow: 0 8px 24px rgba(232, 155, 90, 0.22), inset 0 0 18px rgba(232, 155, 90, 0.14);
+    }
+
+    .btn-slate-custom {
+      background-color: #36414d;
+      color: #f0f4f8;
+      box-shadow: 0 8px 20px rgba(3, 8, 18, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-slate-custom:hover {
+      background-color: #43505e;
+      box-shadow: 0 10px 26px rgba(3, 8, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center sm:py-6">
+
+  <!-- Main Vertical Poster Container -->
+  <main class="poster-shell relative w-full max-w-[480px] min-h-screen sm:min-h-[850px] sm:rounded-3xl overflow-hidden flex flex-col justify-between select-none">
+
+    <!-- Subtle Non-Intrusive Top Share / Copy Link Button -->
+    <div class="absolute top-3.5 left-3.5 z-30">
+      <button
+        id="shareBtn"
+        type="button"
+        aria-label="שתף הזמנה"
+        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/65 hover:bg-slate-800/90 border border-slate-600/40 text-slate-300 hover:text-white text-xs font-medium backdrop-blur-md transition-all cursor-pointer shadow-md"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-orangeLabel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span id="shareBtnText">שתף הזמנה</span>
+      </button>
+    </div>
+
+    <!-- Top Atmospheric Section: DSLR Cinema Camera Lens + Overlay Typography -->
+    <header class="relative w-full pt-8 pb-4 flex flex-col items-center text-center">
+
+      <!-- Camera Lens Backdrop Layer -->
+      <div class="relative w-full h-[310px] sm:h-[330px] flex items-center justify-center overflow-hidden">
+        <!-- High-contrast DSLR Cinema Camera SVG + Digital AI Lens Core (Self-contained, crisp at any resolution, with fallback) -->
+        <div class="relative w-full h-full flex items-center justify-center">
+          <svg viewBox="0 0 600 420" class="w-[115%] max-w-none h-full object-cover opacity-90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="עדשת מצלמת קולנוע דיגיטלית">
+            <defs>
+              <radialGradient id="topBlueGlow" cx="50%" cy="18%" r="48%">
+                <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.55" />
+                <stop offset="45%" stop-color="#1e3a8a" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#0a1526" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="bodyMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#273952" />
+                <stop offset="50%" stop-color="#132033" />
+                <stop offset="100%" stop-color="#09111e" />
+              </linearGradient>
+              <radialGradient id="lensBarrelOuter" cx="50%" cy="50%" r="50%">
+                <stop offset="68%" stop-color="#0c1524" />
+                <stop offset="78%" stop-color="#28394f" />
+                <stop offset="85%" stop-color="#0e1829" />
+                <stop offset="93%" stop-color="#364c69" />
+                <stop offset="98%" stop-color="#132033" />
+                <stop offset="100%" stop-color="#0a1526" />
+              </radialGradient>
+              <radialGradient id="glassReflection" cx="42%" cy="38%" r="55%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+                <stop offset="30%" stop-color="#1d4ed8" stop-opacity="0.22" />
+                <stop offset="60%" stop-color="#0f172a" stop-opacity="0.88" />
+                <stop offset="85%" stop-color="#f97316" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#060d18" stop-opacity="0.98" />
+              </radialGradient>
+              <linearGradient id="rimHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.75" />
+                <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.2" />
+                <stop offset="100%" stop-color="#0a1526" stop-opacity="0.1" />
+              </linearGradient>
+            </defs>
+
+            <!-- Ambient Backlight -->
+            <rect width="600" height="420" fill="url(#topBlueGlow)" />
+
+            <!-- DSLR Camera Body Silhouette -->
+            <!-- Pentaprism / Hotshoe Top -->
+            <path d="M225 92 L245 48 C250 40 258 36 268 36 L332 36 C342 36 350 40 355 48 L375 92 Z" fill="url(#bodyMetal)" stroke="#47668c" stroke-width="1.5" />
+            <rect x="275" y="28" width="50" height="9" rx="3" fill="#6488b4" opacity="0.75" />
+
+            <!-- Main Camera Chassis -->
+            <rect x="95" y="88" width="410" height="235" rx="28" fill="url(#bodyMetal)" stroke="#2c415e" stroke-width="1.5" />
+
+            <!-- Top Mode Dial (Right side) -->
+            <rect x="405" y="70" width="46" height="20" rx="5" fill="#1e2f47" stroke="#5a7da8" stroke-width="1.2" />
+            <line x1="412" y1="70" x2="412" y2="90" stroke="#7ca2cf" stroke-width="1" opacity="0.6" />
+            <line x1="420" y1="70" x2="420" y2="90" stroke="#7ca2cf" stroke-width="1" opacity="0.6" />
+            <line x1="428" y1="70" x2="428" y2="90" stroke="#7ca2cf" stroke-width="1" opacity="0.6" />
+            <line x1="436" y1="70" x2="436" y2="90" stroke="#7ca2cf" stroke-width="1" opacity="0.6" />
+            <line x1="444" y1="70" x2="444" y2="90" stroke="#7ca2cf" stroke-width="1" opacity="0.6" />
+
+            <!-- Shutter Button & Grip Accent (Left side) -->
+            <ellipse cx="142" cy="116" rx="22" ry="12" fill="#18273c" stroke="#4f6f96" stroke-width="1.2" />
+            <ellipse cx="142" cy="114" rx="12" ry="6" fill="#334d6e" />
+
+            <!-- Outer Cinema Lens Barrel -->
+            <circle cx="300" cy="215" r="148" fill="url(#lensBarrelOuter)" stroke="url(#rimHighlight)" stroke-width="2.5" />
+            <circle cx="300" cy="215" r="134" fill="none" stroke="#334c6b" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.7" />
+            <circle cx="300" cy="215" r="118" fill="#08101c" stroke="#4e719c" stroke-width="1.5" />
+            <circle cx="300" cy="215" r="102" fill="none" stroke="#1e3552" stroke-width="6" />
+            <circle cx="300" cy="215" r="92" fill="url(#glassReflection)" stroke="#3b6291" stroke-width="1.2" />
+
+            <!-- Inner Aperture Blades & Optical Rings -->
+            <circle cx="300" cy="215" r="74" fill="none" stroke="#60a5fa" stroke-width="0.9" opacity="0.35" />
+            <circle cx="300" cy="215" r="56" fill="#060d17" stroke="#38bdf8" stroke-width="0.8" opacity="0.4" />
+            <polygon points="300,168 340,192 340,238 300,262 260,238 260,192" fill="none" stroke="#60a5fa" stroke-width="0.8" opacity="0.32" />
+            <circle cx="300" cy="215" r="28" fill="#03070d" stroke="#7dd3fc" stroke-width="0.9" opacity="0.45" />
+
+            <!-- Optical Flare Highlights -->
+            <ellipse cx="272" cy="184" rx="16" ry="9" transform="rotate(-32 272 184)" fill="#bae6fd" opacity="0.35" />
+            <circle cx="326" cy="242" r="6" fill="#fb923c" opacity="0.32" />
+          </svg>
+
+          <!-- Subtle AI Digital HUD / Matrix Grid Reflection inside Lens -->
+          <div class="ai-hud-grid absolute w-[210px] h-[210px] rounded-full pointer-events-none"></div>
+
+          <!-- Seamless Navy Vignette Gradient -->
+          <div class="lens-vignette absolute inset-0 pointer-events-none"></div>
+        </div>
+
+        <!-- Typography Overlay Positioned Over the Lens -->
+        <div class="absolute inset-x-0 bottom-1 px-4 flex flex-col items-center z-10">
+          <h1 class="hero-title-primary text-[42px] sm:text-[48px] font-black leading-[1.06] tracking-tight">
+            מן הרעיון אל המסך:
+          </h1>
+          <h2 class="hero-title-secondary text-[24px] sm:text-[27px] font-extrabold leading-[1.2] mt-1 tracking-tight">
+            המהפכה בעריכת וידאו ובתיק ההפקה
+          </h2>
+          <p class="orange-neon-glow text-[18.5px] sm:text-[20.5px] font-bold leading-[1.35] mt-2.5">
+            השתלמות מורי קולנוע: יצירה בעידן ה-AI
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Middle Callout & Interactive Action Buttons -->
+    <section class="relative z-10 px-6 pt-3 pb-4 flex flex-col items-center text-center">
+      <!-- Warm Muted Gold Body Callout -->
+      <p class="text-goldText text-[20px] sm:text-[21.5px] font-bold leading-[1.42] max-w-[360px]">
+        בואו ללמוד איך לשלב בתהליכי ההפקה<br />
+        כלים דיגיטליים מתקדמים.
+      </p>
+
+      <!-- Stacked Interactive Buttons Container (~340px width) -->
+      <nav aria-label="קישורי הרשמה ותוכנית" class="w-full max-w-[340px] flex flex-col gap-3.5 mt-7">
+
+        <!-- Button 1: Outlined Style -->
+        <a
+          href="https://itaibental.github.io/pagesforeducation/tommy/code_artifact.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-action btn-outline-custom w-full py-3.5 px-5 flex items-center justify-center text-[20px] font-bold leading-snug"
+        >
+          תוכנית ההשתלמות
+        </a>
+
+        <!-- Button 2: Solid Dark Slate Pill Style -->
+        <a
+          href="https://my.kaye.ac.il/ex/registration/8008172"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-action btn-slate-custom w-full py-3.5 px-5 flex items-center justify-center text-[20px] font-bold leading-snug"
+        >
+          רישום לבית יציב
+        </a>
+
+        <!-- Button 3: Solid Dark Slate Pill Style with Sub-label -->
+        <a
+          href="https://poh.education.gov.il/professional-development/compass-system/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-action btn-slate-custom w-full py-3 px-5 flex flex-col items-center justify-center leading-tight"
+        >
+          <span class="text-[20px] font-bold text-[#f0f4f8]">רישום במצפן</span>
+          <span class="text-[13.5px] font-medium text-[#cbd5e1] mt-1">מספר פתרון למידה 210314</span>
+        </a>
+
+      </nav>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="relative z-10 px-6 pt-3 pb-7 flex flex-col items-center text-center">
+      <!-- Dual Registration Mandatory Notice -->
+      <p class="text-[#e2e8f0] text-[15px] font-bold leading-[1.45] max-w-[340px]">
+        חובה להירשם רישום כפול גם בבית יציב<br />
+        וגם במצפן לשם קבלת הגמול.
+      </p>
+
+      <!-- Bottom Metadata Bar -->
+      <div class="mt-5 text-[#8a99ad] text-[14.5px] font-medium tracking-wide flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <span>מחזור 3</span>
+        <span aria-hidden="true" class="text-[#5c6d82]">|</span>
+        <span>19-21 בינואר 2027</span>
+        <span aria-hidden="true" class="text-[#5c6d82]">|</span>
+        <span>קמפוס בית יציב</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Toast Message Box for Copy / Share Feedback (No alert() used) -->
+  <div
+    id="toastBox"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-800/95 border border-orangeBorder/60 text-slate-100 text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"
+  >
+    הקישור להזמנה הועתק ללוח
+  </div>
+
+  <script>
+    (function () {
+      const shareBtn = document.getElementById('shareBtn');
+      const shareBtnText = document.getElementById('shareBtnText');
+      const toastBox = document.getElementById('toastBox');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastBox.textContent = message;
+        toastBox.classList.remove('opacity-0');
+        toastBox.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastBox.classList.remove('opacity-100');
+          toastBox.classList.add('opacity-0');
+        }, 2600);
+      }
+
+      function copyFallback(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('הקישור להזמנה הועתק ללוח');
+        } catch (err) {
+          showToast('לא ניתן להעתיק את הקישור');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', async function () {
+          const shareData = {
+            title: 'מן הרעיון אל המסך: המהפכה בעריכת וידאו ובתיק ההפקה',
+            text: 'הזמנה להשתלמות מורי קולנוע: יצירה בעידן ה-AI | קמפוס בית יציב',
+            url: window.location.href
+          };
+
+          if (navigator.share && window.location.protocol.startsWith('http')) {
+            try {
+              await navigator.share(shareData);
+              return;
+            } catch (e) {
+              // Fall back to copying URL if user cancels or share fails
+            }
+          }
+
+          copyFallback(window.location.href);
+          shareBtnText.textContent = 'הקישור הועתק';
+          setTimeout(function () {
+            shareBtnText.textContent = 'שתף הזמנה';
+          }, 2200);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
