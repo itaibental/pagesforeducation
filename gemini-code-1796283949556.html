@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הוראת תקשורת בעולם משתנה - ידע, חדשנות, מיומנויות</title>
+    <!-- Google Fonts: Heebo & Rubik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        rubik: ['Rubik', 'sans-serif'],
+                        heebo: ['Heebo', 'sans-serif'],
+                    },
+                    colors: {
+                        deepBg: '#08172a',
+                        midBg: '#0b1e36',
+                        cardBg: '#102542',
+                        cardBorder: '#1f3a5c',
+                        gold: '#e6a354',
+                        goldLight: '#f3c482',
+                        silver: '#cbd5e1',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: linear-gradient(165deg, #08172a 0%, #0b1e36 55%, #0f2542 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Rubik', sans-serif;
+        }
+
+        /* Metallic silver title gradient matching the dark flyer aesthetic */
+        .silver-heading {
+            background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 55%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Active tab styling */
+        .tab-btn.active {
+            background-color: #e6a354;
+            color: #08172a;
+            border-color: #f3c482;
+            font-weight: 700;
+        }
+
+        /* Print Styles: Clean white background, dark text, and all 3 days visible */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 10.5pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .silver-heading {
+                background: none !important;
+                -webkit-text-fill-color: #0f172a !important;
+                color: #0f172a !important;
+            }
+            .print-day-block {
+                display: block !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 1.5rem !important;
+            }
+            .print-card {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+                box-shadow: none !important;
+            }
+            .print-study-card {
+                background: #ffffff !important;
+                border: 1px solid #cbd5e1 !important;
+                border-right: 4px solid #b45309 !important;
+                color: #0f172a !important;
+                box-shadow: none !important;
+            }
+            .print-break-row {
+                background: #f8fafc !important;
+                border: 1px dashed #cbd5e1 !important;
+                color: #334155 !important;
+            }
+            .print-dark-text {
+                color: #0f172a !important;
+            }
+            .print-muted {
+                color: #334155 !important;
+            }
+            .print-gold {
+                color: #9a5b13 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-deepBg">
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+        <!-- Hero Header -->
+        <header class="print-card relative rounded-2xl bg-[#0b1e36]/90 backdrop-blur-md border border-cardBorder p-6 sm:p-8 shadow-2xl overflow-hidden">
+            <div class="no-print pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-gold/10 blur-3xl rounded-full"></div>
+
+            <div class="relative z-10 text-center space-y-3">
+                <div class="inline-block px-3.5 py-1 rounded-full bg-[#132947] border border-cardBorder text-xs sm:text-sm font-semibold tracking-wide text-silver print-card print-muted">
+                    השתלמות מורי תקשורת | פברואר 2027
+                </div>
+                <h1 class="silver-heading text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+                    הוראת תקשורת בעולם משתנה
+                </h1>
+                <p class="print-gold font-heading text-lg sm:text-2xl font-bold text-gold leading-snug max-w-2xl mx-auto">
+                    ידע, חדשנות, מיומנויות
+                </p>
+
+                <!-- Key Metadata Badges -->
+                <div class="pt-5 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-right text-sm">
+                    <div class="print-card rounded-xl bg-cardBg/85 border border-cardBorder px-4 py-3">
+                        <div class="print-muted text-xs text-silver/75 font-semibold">תאריכים</div>
+                        <div class="print-dark-text font-bold text-white mt-0.5">7-9 בפברואר 2027</div>
+                    </div>
+                    <div class="print-card rounded-xl bg-cardBg/85 border border-gold/45 px-4 py-3">
+                        <div class="print-gold text-xs text-goldLight font-semibold">מיקום</div>
+                        <div class="print-dark-text font-bold text-white mt-0.5">שלומי (כולל סיור בנהריה)</div>
+                    </div>
+                    <div class="print-card rounded-xl bg-cardBg/85 border border-cardBorder px-4 py-3">
+                        <div class="print-muted text-xs text-silver/75 font-semibold">מבנה ההשתלמות</div>
+                        <div class="print-dark-text font-bold text-white mt-0.5">3 ימים | 14 יחידות לימוד</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Interactive 3-Day Schedule Section -->
+        <section aria-labelledby="schedule-heading" class="space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 id="schedule-heading" class="print-dark-text text-xl sm:text-2xl font-extrabold text-white">
+                        תוכניית ההשתלמות ולוחות זמנים
+                    </h2>
+                    <p class="print-muted text-sm text-silver/80 mt-0.5">
+                        בחרו יום לצפייה ממוקדת או הציגו את כל ימי ההשתלמות יחד.
+                    </p>
+                </div>
+                <button onclick="window.print()" type="button" class="no-print self-start sm:self-auto px-5 py-2.5 rounded-xl bg-[#132947] hover:bg-[#1b3860] border border-gold/50 text-sm font-semibold text-goldLight hover:text-white transition-colors cursor-pointer">
+                    הדפסת התוכנייה
+                </button>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div role="tablist" aria-label="בחירת יום בהשתלמות" class="no-print grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" role="tab" aria-selected="true" data-day="all" class="tab-btn active px-4 py-3 rounded-xl border border-cardBorder bg-[#0b1e36]/90 text-silver hover:text-white hover:border-gold/60 text-sm sm:text-base font-medium transition-all cursor-pointer text-center">
+                    כל הימים
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-day="day1" class="tab-btn px-4 py-3 rounded-xl border border-cardBorder bg-[#0b1e36]/90 text-silver hover:text-white hover:border-gold/60 text-sm sm:text-base font-medium transition-all cursor-pointer text-center">
+                    יום א' 7/2
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-day="day2" class="tab-btn px-4 py-3 rounded-xl border border-cardBorder bg-[#0b1e36]/90 text-silver hover:text-white hover:border-gold/60 text-sm sm:text-base font-medium transition-all cursor-pointer text-center">
+                    יום ב' 8/2
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-day="day3" class="tab-btn px-4 py-3 rounded-xl border border-cardBorder bg-[#0b1e36]/90 text-silver hover:text-white hover:border-gold/60 text-sm sm:text-base font-medium transition-all cursor-pointer text-center">
+                    יום ג' 9/2
+                </button>
+            </div>
+
+            <!-- Schedule Panels -->
+            <div id="schedule-wrapper" class="space-y-8">
+
+                <!-- DAY 1 -->
+                <div id="panel-day1" class="day-panel print-day-block space-y-3">
+                    <div class="flex items-center justify-between border-b border-cardBorder pb-2.5">
+                        <h3 class="print-gold text-lg sm:text-xl font-bold text-gold">
+                            יום א' 7.2.27
+                        </h3>
+                        <span class="print-muted text-xs font-medium text-silver/80">פתיחה, עיתונות, סטוריטלינג ותודעה</span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <!-- Unit 1 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">12:00-12:45</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">פתיחה וקבלת פנים שלומי</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 1</span> | מרצה: צוות מרכז | חדר: ספריה
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Unit 2 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">13:30-15:00</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">סדנת היכרות ומיפוי אתגרים</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 2</span> | מרצה: חנית דקל
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Unit 3 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">15:00-16:30</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">עיתונות ערבית ועיתונות עברית</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 3</span> | מרצה: ג'קי חורי
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Unit 4 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">17:00-18:30</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">סטורי טלינג - כוחו של הסיפור בעיצוב תודעה</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 4</span> | מרצה: ד"ר ערגה אטד
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Unit 5 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">19:30-21:00</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">תודעה והשפעה בעידן של בינה מלאכותית</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 5</span> | מרצה: ד"ר ערגה אטד
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 2 -->
+                <div id="panel-day2" class="day-panel print-day-block space-y-3">
+                    <div class="flex items-center justify-between border-b border-cardBorder pb-2.5">
+                        <h3 class="print-gold text-lg sm:text-xl font-bold text-gold">
+                            יום ב' 8.2.27
+                        </h3>
+                        <span class="print-muted text-xs font-medium text-silver/80">צילום, מרחב דיגיטלי, טכנולוגיה וסיור</span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <!-- Unit 6 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">08:00-09:30</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">צילום כדינמיקה חברתית</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 6</span> | מרצה: מיכל רונן
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Unit 7 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">10:00-11:30</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">בריונות, פגיעה ואלימות במרחב הדיגיטלי</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 7</span> | מרצה: ד"ר ענבל לם
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Unit 8 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">11:30-13:00</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">טכנולוגיה ותקשורת</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 8</span> | מרצה: דרור גלוברמן
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Unit 9 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">13:45-16:00</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">סיור בנהריה</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 9</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Unit 10 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">16:00-18:30</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">מערכת LMS - היכרות ופעילות</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 10</span> | מרצה: רני בן זאב
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Unit 11 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">19:15-20:45</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">בינה מלאכותית ברשת</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 11</span> | מרצה: עשהאל כהנא
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DAY 3 -->
+                <div id="panel-day3" class="day-panel print-day-block space-y-3">
+                    <div class="flex items-center justify-between border-b border-cardBorder pb-2.5">
+                        <h3 class="print-gold text-lg sm:text-xl font-bold text-gold">
+                            יום ג' 9.2.27
+                        </h3>
+                        <span class="print-muted text-xs font-medium text-silver/80">יום סדנאות מיומנות</span>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <!-- Unit 12 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">08:00-09:30</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">סדנת פיתוח מיומנות - דילמות - שיח דיון והכרעה</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 12</span> | מרצה: ד"ר איל זנדברג
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Unit 13 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">09:30-11:00</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">סדנת פיתוח מיומנויות - כיצד לאמן לפרזנטציה</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 13</span> | מרצה: רחלי קרחי לוי
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Unit 14 -->
+                        <div class="print-study-card flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 rounded-xl bg-cardBg/90 border border-cardBorder border-r-4 border-r-gold px-4 py-3.5 shadow-sm">
+                            <div class="print-gold font-heading font-bold text-sm sm:w-28 shrink-0 text-goldLight" dir="ltr">11:00-11:45</div>
+                            <div class="space-y-1">
+                                <div class="print-dark-text text-sm sm:text-base font-bold text-white">סיכום ומשוב</div>
+                                <p class="print-muted text-sm text-silver leading-relaxed">
+                                    <span class="print-gold font-semibold text-goldLight">יחידה 14</span> | מרצה: צוות מרכז
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="print-card rounded-2xl bg-[#0b1e36]/85 border border-cardBorder px-6 py-5 text-center text-sm text-silver">
+            <p class="print-muted">
+                הוראת תקשורת בעולם משתנה - ידע, חדשנות, מיומנויות <span class="text-gold mx-1.5">|</span> 7-9 בפברואר 2027
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Tab Switching Script -->
+    <script>
+        (function () {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const dayPanels = document.querySelectorAll('.day-panel');
+
+            function setActiveTab(selectedDay) {
+                tabButtons.forEach((btn) => {
+                    const isMatch = btn.getAttribute('data-day') === selectedDay;
+                    btn.classList.toggle('active', isMatch);
+                    btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                });
+
+                dayPanels.forEach((panel) => {
+                    if (selectedDay === 'all') {
+                        panel.classList.remove('hidden');
+                    } else {
+                        const isTarget = panel.id === 'panel-' + selectedDay;
+                        panel.classList.toggle('hidden', !isTarget);
+                    }
+                });
+            }
+
+            tabButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const day = btn.getAttribute('data-day');
+                    setActiveTab(day);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
