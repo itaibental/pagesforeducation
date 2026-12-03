@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הוראת תקשורת בעולם משתנה - ידע, חדשנות, מיומנויות</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Heebo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heebo: ['Heebo', 'sans-serif'],
+          },
+          colors: {
+            purpleBase: '#3b2473',
+            purpleMid: '#4f3296',
+            purpleLight: '#7c5cbf',
+            tealAccent: '#5eead4',
+            cyanGlow: '#38bdf8',
+            coralAccent: '#fda4af',
+            goldSoft: '#fde68a',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Heebo', sans-serif;
+      background-color: #25164a;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Lighter, luminous purple poster background with subtle cyan & coral ambient glows */
+    .poster-shell {
+      background-color: #3b2473;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(94, 234, 212, 0.24) 0%, transparent 42%),
+        radial-gradient(circle at 85% 22%, rgba(253, 164, 175, 0.22) 0%, transparent 44%),
+        radial-gradient(circle at 50% 55%, rgba(124, 92, 191, 0.48) 0%, rgba(59, 36, 115, 0.96) 62%, #2c1a59 100%);
+      box-shadow:
+        0 25px 60px -12px rgba(18, 9, 43, 0.72),
+        0 0 50px rgba(139, 92, 246, 0.32);
+    }
+
+    /* Soft vignette fade blending the data-flow graphic into the lighter purple */
+    .media-vignette {
+      background:
+        linear-gradient(180deg, rgba(59, 36, 115, 0.12) 0%, rgba(59, 36, 115, 0.04) 40%, rgba(59, 36, 115, 0.78) 85%, #3b2473 100%),
+        radial-gradient(ellipse 72% 60% at 50% 42%, rgba(59, 36, 115, 0) 45%, rgba(59, 36, 115, 0.75) 85%, #3b2473 100%);
+    }
+
+    /* Subtle digital signal grid overlay */
+    .comm-hud-grid {
+      background-image:
+        linear-gradient(to right, rgba(94, 234, 212, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(253, 164, 175, 0.14) 1px, transparent 1px);
+      background-size: 16px 16px;
+      mask-image: radial-gradient(circle at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 55%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 55%, transparent 72%);
+    }
+
+    /* Bright metallic white-lavender headline styling */
+    .hero-title-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 60%, #ddd6fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 12px rgba(28, 14, 64, 0.75)) drop-shadow(0 1px 2px rgba(20, 10, 48, 0.7));
+    }
+
+    .hero-title-secondary {
+      background: linear-gradient(90deg, #5eead4 0%, #ffffff 50%, #fda4af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(28, 14, 64, 0.8));
+    }
+
+    /* Warm soft-gold glowing subtitle */
+    .subtitle-glow {
+      color: #fde68a;
+      text-shadow:
+        0 0 14px rgba(253, 230, 138, 0.45),
+        0 2px 6px rgba(28, 14, 64, 0.85);
+    }
+
+    /* Interactive Button Effects */
+    .btn-action {
+      border-radius: 14px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease,
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+
+    .btn-action:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-action:active {
+      transform: translateY(0px) scale(0.99);
+    }
+
+    /* Primary outlined button with bright teal border */
+    .btn-outline-teal {
+      border: 1.5px solid #5eead4;
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.16) 0%, rgba(91, 58, 168, 0.55) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(24, 12, 56, 0.35), inset 0 0 14px rgba(94, 234, 212, 0.14);
+    }
+
+    .btn-outline-teal:hover {
+      background: linear-gradient(135deg, rgba(94, 234, 212, 0.28) 0%, rgba(108, 72, 194, 0.72) 100%);
+      border-color: #99f6e4;
+      box-shadow: 0 8px 24px rgba(94, 234, 212, 0.28), inset 0 0 18px rgba(94, 234, 212, 0.22);
+    }
+
+    /* Secondary solid light-purple glass buttons with coral/lavender edge */
+    .btn-purple-glass {
+      background: linear-gradient(135deg, rgba(109, 76, 186, 0.88) 0%, rgba(82, 52, 152, 0.92) 100%);
+      border: 1px solid rgba(253, 164, 175, 0.35);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(24, 12, 56, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-purple-glass:hover {
+      background: linear-gradient(135deg, rgba(126, 92, 204, 0.95) 0%, rgba(98, 64, 176, 0.98) 100%);
+      border-color: rgba(253, 164, 175, 0.65);
+      box-shadow: 0 10px 26px rgba(24, 12, 56, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center sm:py-6">
+
+  <!-- Main Vertical Poster Container -->
+  <main class="poster-shell relative w-full max-w-[480px] min-h-screen sm:min-h-[850px] sm:rounded-3xl overflow-hidden flex flex-col justify-between select-none">
+
+    <!-- Subtle Non-Intrusive Top Share / Copy Link Button -->
+    <div class="absolute top-3.5 left-3.5 z-30">
+      <button
+        id="shareBtn"
+        type="button"
+        aria-label="שתף הזמנה"
+        class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#4f3296]/75 hover:bg-[#6140b3]/95 border border-tealAccent/45 text-white text-xs font-medium backdrop-blur-md transition-all cursor-pointer shadow-md"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-tealAccent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span id="shareBtnText">שתף הזמנה</span>
+      </button>
+    </div>
+
+    <!-- Top Atmospheric Section: Information Flow Graphic + Overlay Typography -->
+    <header class="relative w-full pt-8 pb-4 flex flex-col items-center text-center">
+
+      <!-- Information Flow Visual Backdrop Layer -->
+      <div class="relative w-full h-[310px] sm:h-[330px] flex items-center justify-center overflow-hidden">
+        <div class="relative w-full h-full flex items-center justify-center">
+          <svg viewBox="0 0 600 420" class="w-[115%] max-w-none h-full object-cover opacity-95" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="זרימת מידע, ערוצי תקשורת ורשתות דיגיטליות">
+            <defs>
+              <radialGradient id="topFlowGlow" cx="50%" cy="38%" r="54%">
+                <stop offset="0%" stop-color="#5eead4" stop-opacity="0.34" />
+                <stop offset="45%" stop-color="#c084fc" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#3b2473" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="streamTealCoral" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#5eead4" stop-opacity="0.2" />
+                <stop offset="35%" stop-color="#5eead4" stop-opacity="0.95" />
+                <stop offset="68%" stop-color="#fde68a" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#fda4af" stop-opacity="0.2" />
+              </linearGradient>
+              <linearGradient id="streamCoralCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#fda4af" stop-opacity="0.18" />
+                <stop offset="38%" stop-color="#fda4af" stop-opacity="0.9" />
+                <stop offset="70%" stop-color="#c4b5fd" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.2" />
+              </linearGradient>
+              <radialGradient id="hubCore" cx="45%" cy="40%" r="55%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+                <stop offset="40%" stop-color="#5eead4" stop-opacity="0.32" />
+                <stop offset="78%" stop-color="#6d4cba" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#3b2473" stop-opacity="0.9" />
+              </radialGradient>
+            </defs>
+
+            <!-- Ambient Backlight -->
+            <rect width="600" height="420" fill="url(#topFlowGlow)" />
+
+            <!-- Flowing Information Streams (Multi-color Waves) -->
+            <g fill="none" stroke-linecap="round">
+              <path d="M20 190 C120 110, 210 255, 300 175 C390 95, 480 245, 580 165" stroke="url(#streamTealCoral)" stroke-width="3" opacity="0.9" />
+              <path d="M20 155 C135 235, 215 100, 300 175 C385 250, 465 115, 580 195" stroke="url(#streamCoralCyan)" stroke-width="2.6" opacity="0.85" />
+              <path d="M40 225 C150 185, 225 130, 300 175 C375 220, 450 165, 560 125" stroke="#e9d5ff" stroke-width="1.6" stroke-dasharray="6 7" opacity="0.65" />
+              <path d="M40 125 C150 165, 225 220, 300 175 C375 130, 450 185, 560 225" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4 8" opacity="0.55" />
+            </g>
+
+            <!-- Concentric Signal Rings -->
+            <circle cx="300" cy="175" r="142" fill="none" stroke="#e9d5ff" stroke-width="1.1" stroke-dasharray="5 9" opacity="0.38" />
+            <circle cx="300" cy="175" r="102" fill="none" stroke="#5eead4" stroke-width="1.2" opacity="0.42" />
+
+            <!-- Central Information Flow Hub -->
+            <circle cx="300" cy="175" r="64" fill="url(#hubCore)" stroke="#99f6e4" stroke-width="1.8" opacity="0.95" />
+
+            <!-- Information Flow Icon inside Hub: Interlocking Data Streams & Directional Arrows -->
+            <g transform="translate(300, 175)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Top flowing arc + arrow -->
+              <path d="M-28 -10 C-14 -28, 14 -28, 28 -10" stroke="#5eead4" stroke-width="2.6" />
+              <polyline points="21,-15 29,-9 22,-2" stroke="#5eead4" stroke-width="2.6" />
+
+              <!-- Middle data wave -->
+              <path d="M-32 0 C-18 -14, -4 14, 10 0 C18 -8, 24 -4, 30 0" stroke="#ffffff" stroke-width="2.6" />
+
+              <!-- Bottom flowing arc + arrow -->
+              <path d="M28 12 C14 30, -14 30, -28 12" stroke="#fda4af" stroke-width="2.6" />
+              <polyline points="-21,17 -29,11 -22,4" stroke="#fda4af" stroke-width="2.6" />
+
+              <!-- Central glowing data packets -->
+              <circle cx="-12" cy="-2" r="3.2" fill="#fde68a" stroke="none" />
+              <circle cx="10" cy="0" r="3.6" fill="#5eead4" stroke="none" />
+              <circle cx="0" cy="-16" r="2.5" fill="#ffffff" stroke="none" />
+              <circle cx="0" cy="18" r="2.5" fill="#fda4af" stroke="none" />
+            </g>
+
+            <!-- Glowing Data Nodes along the Streams -->
+            <circle cx="155" cy="150" r="5.5" fill="#5eead4" opacity="0.95" />
+            <circle cx="155" cy="150" r="11" fill="none" stroke="#5eead4" stroke-width="1.2" opacity="0.55" />
+
+            <circle cx="445" cy="148" r="5.5" fill="#fda4af" opacity="0.95" />
+            <circle cx="445" cy="148" r="11" fill="none" stroke="#fda4af" stroke-width="1.2" opacity="0.55" />
+
+            <circle cx="215" cy="212" r="4.5" fill="#fde68a" opacity="0.9" />
+            <circle cx="388" cy="208" r="4.5" fill="#38bdf8" opacity="0.9" />
+            <circle cx="115" cy="196" r="3.8" fill="#e9d5ff" opacity="0.8" />
+            <circle cx="485" cy="192" r="3.8" fill="#fde68a" opacity="0.85" />
+          </svg>
+
+          <!-- Subtle Digital Grid Reflection -->
+          <div class="comm-hud-grid absolute w-[220px] h-[220px] rounded-full pointer-events-none"></div>
+
+          <!-- Seamless Lighter Purple Vignette Gradient -->
+          <div class="media-vignette absolute inset-0 pointer-events-none"></div>
+        </div>
+
+        <!-- Typography Overlay Positioned Over the Graphic -->
+        <div class="absolute inset-x-0 bottom-1 px-4 flex flex-col items-center z-10">
+          <h1 class="hero-title-primary text-[38px] sm:text-[44px] font-black leading-[1.08] tracking-tight">
+            הוראת תקשורת בעולם משתנה
+          </h1>
+          <h2 class="hero-title-secondary text-[23px] sm:text-[26px] font-extrabold leading-[1.25] mt-1.5 tracking-tight">
+            ידע, חדשנות, מיומנויות
+          </h2>
+          <p class="subtitle-glow text-[18px] sm:text-[20px] font-bold leading-[1.35] mt-2.5">
+            השתלמות ארצית למורי ומורות התקשורת
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Middle Callout & Interactive Action Buttons -->
+    <section class="relative z-10 px-6 pt-3 pb-4 flex flex-col items-center text-center">
+      <!-- Bright Lavender-White Body Callout -->
+      <p class="text-[#f3e8ff] text-[19.5px] sm:text-[21px] font-bold leading-[1.42] max-w-[360px]">
+        בואו להתעדכן, לחקור ולרכוש כלים<br />
+        להוראת תקשורת בעידן הדיגיטלי וה-AI.
+      </p>
+
+      <!-- Stacked Interactive Buttons Container (~340px width) -->
+      <nav aria-label="קישורי הרשמה ותוכנית" class="w-full max-w-[340px] flex flex-col gap-3.5 mt-7">
+
+        <!-- Button 1: Outlined Teal-Purple Style -->
+        <a
+          href="https://itaibental.github.io/pagesforeducation/hanit/gemini-code-1796283949556.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-action btn-outline-teal w-full py-3.5 px-5 flex items-center justify-center text-[20px] font-bold leading-snug"
+        >
+          תוכנית ההשתלמות
+        </a>
+
+        <!-- Button 2: Solid Light-Purple Glass Pill Style -->
+        <a
+          href="https://education.iyha.org.il/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-action btn-purple-glass w-full py-3.5 px-5 flex items-center justify-center text-[20px] font-bold leading-snug"
+        >
+          רישום באכסניית אנ"א
+        </a>
+
+        <!-- Button 3: Solid Light-Purple Glass Pill Style with Sub-label -->
+        <a
+          href="https://poh.education.gov.il/professional-development/compass-system/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-action btn-purple-glass w-full py-3 px-5 flex flex-col items-center justify-center leading-tight"
+        >
+          <span class="text-[20px] font-bold text-white">רישום במצפן</span>
+          <span class="text-[13.5px] font-semibold text-goldSoft mt-1">מספר פתרון למידה 210846</span>
+        </a>
+
+      </nav>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="relative z-10 px-6 pt-3 pb-7 flex flex-col items-center text-center">
+      <!-- Dual Registration Mandatory Notice -->
+      <p class="text-white text-[15px] font-bold leading-[1.45] max-w-[340px]">
+        חובה להירשם גם באכסניית אנ"א<br />
+        וגם במצפן לשם קבלת הגמול.
+      </p>
+
+      <!-- Bottom Metadata Bar -->
+      <div class="mt-5 text-[#e9d5ff] text-[14.5px] font-medium tracking-wide flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <span>7-9 בפברואר 2027</span>
+        <span aria-hidden="true" class="text-tealAccent">|</span>
+        <span>אכסניית אנ"א שלומי</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Toast Message Box for Copy / Share Feedback -->
+  <div
+    id="toastBox"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#4f3296]/95 border border-tealAccent/60 text-white text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-200"
+  >
+    הקישור להזמנה הועתק ללוח
+  </div>
+
+  <script>
+    (function () {
+      const shareBtn = document.getElementById('shareBtn');
+      const shareBtnText = document.getElementById('shareBtnText');
+      const toastBox = document.getElementById('toastBox');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastBox.textContent = message;
+        toastBox.classList.remove('opacity-0');
+        toastBox.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastBox.classList.remove('opacity-100');
+          toastBox.classList.add('opacity-0');
+        }, 2600);
+      }
+
+      function copyFallback(text) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('הקישור להזמנה הועתק ללוח');
+        } catch (err) {
+          showToast('לא ניתן להעתיק את הקישור');
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      if (shareBtn) {
+        shareBtn.addEventListener('click', async function () {
+          const shareData = {
+            title: 'הוראת תקשורת בעולם משתנה - ידע, חדשנות, מיומנויות',
+            text: 'הזמנה להשתלמות מורי תקשורת | 7-9 בפברואר 2027 | אכסניית אנ"א שלומי',
+            url: window.location.href
+          };
+
+          if (navigator.share && window.location.protocol.startsWith('http')) {
+            try {
+              await navigator.share(shareData);
+              return;
+            } catch (e) {
+              // Fall back to copying URL if user cancels or share fails
+            }
+          }
+
+          copyFallback(window.location.href);
+          shareBtnText.textContent = 'הקישור הועתק';
+          setTimeout(function () {
+            shareBtnText.textContent = 'שתף הזמנה';
+          }, 2200);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
