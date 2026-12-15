@@ -133,6 +133,19 @@
       background-color: #43505e;
       box-shadow: 0 10px 26px rgba(3, 8, 18, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
+
+    /* Registration confirmation modal + admin */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(3, 8, 18, 0.82); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; background: #0e1b30; border: 1.5px solid #b57b4c; border-radius: 18px; padding: 22px 20px; box-shadow: 0 25px 60px rgba(0,0,0,0.7); }
+    .modal-card.wide { max-width: 640px; }
+    .field-input { width: 100%; background: rgba(10, 21, 38, 0.9); border: 1px solid #47668c; border-radius: 10px; padding: 11px 12px; color: #f8fafc; font-size: 16px; font-family: inherit; outline: none; }
+    .field-input:focus { border-color: #e89b5a; box-shadow: 0 0 0 2px rgba(232,155,90,0.25); }
+    .radio-pill { flex: 1; text-align: center; padding: 10px 0; border-radius: 10px; border: 1px solid #47668c; cursor: pointer; font-weight: 700; color: #cbd5e1; transition: all .15s; }
+    input[type=radio]:checked + .radio-pill { background: #e89b5a; border-color: #e89b5a; color: #0a1526; }
+    .reg-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .reg-table th { background: #1e2f47; color: #e89b5a; padding: 8px; text-align: right; position: sticky; top: 0; }
+    .reg-table td { padding: 8px; border-bottom: 1px solid #243752; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center sm:py-6">
@@ -307,6 +320,15 @@
           <span class="text-[13.5px] font-medium text-[#cbd5e1] mt-1">מספר פתרון למידה 210314</span>
         </a>
 
+        <!-- Button 4: Registration confirmation form -->
+        <button
+          id="openRegBtn"
+          type="button"
+          class="btn-action btn-outline-custom w-full py-3.5 px-5 flex items-center justify-center text-[20px] font-bold leading-snug cursor-pointer"
+        >
+          אישור הרשמה
+        </button>
+
       </nav>
     </section>
 
@@ -326,6 +348,11 @@
         <span aria-hidden="true" class="text-[#5c6d82]">|</span>
         <span>קמפוס בית יציב</span>
       </div>
+
+      <!-- Admin lock -->
+      <button id="lockBtn" type="button" aria-label="כניסת מנהל" class="mt-5 p-2 rounded-full text-[#5c6d82] hover:text-orangeLabel transition-colors cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      </button>
     </footer>
 
   </main>
@@ -400,6 +427,150 @@
         });
       }
     })();
+  </script>
+
+  <!-- Registration form modal -->
+  <div id="regModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="regTitle">
+    <form id="regForm" class="modal-card" autocomplete="off">
+      <h3 id="regTitle" class="text-[22px] font-extrabold text-goldText mb-4 text-center">אישור הרשמה</h3>
+      <label class="block text-sm text-slate-300 mb-1" for="fName">שם מלא</label>
+      <input id="fName" class="field-input mb-3" type="text" required maxlength="80" />
+      <label class="block text-sm text-slate-300 mb-1" for="fSchool">בית ספר</label>
+      <input id="fSchool" class="field-input mb-3" type="text" required maxlength="100" />
+      <div class="text-sm text-slate-300 mb-1">נרשמתי</div>
+      <div class="flex gap-3 mb-4">
+        <label class="flex-1 flex"><input type="radio" name="fReg" value="כן" class="sr-only" required /><span class="radio-pill w-full">כן</span></label>
+        <label class="flex-1 flex"><input type="radio" name="fReg" value="לא" class="sr-only" /><span class="radio-pill w-full">לא</span></label>
+      </div>
+      <p id="regMsg" class="text-sm text-center min-h-[20px] mb-2"></p>
+      <div class="flex gap-3">
+        <button type="submit" id="regSubmit" class="btn-action btn-slate-custom flex-1 py-3 text-[18px] font-bold cursor-pointer">שלח</button>
+        <button type="button" data-close class="btn-action btn-outline-custom flex-1 py-3 text-[18px] font-bold cursor-pointer">סגור</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Admin password modal -->
+  <div id="pwModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+    <form id="pwForm" class="modal-card">
+      <h3 id="pwTitle" class="text-[20px] font-extrabold text-goldText mb-4 text-center">הזנת סיסמה</h3>
+      <input id="pwInput" class="field-input mb-3 text-center tracking-widest" type="password" inputmode="numeric" autocomplete="off" placeholder="סיסמה" />
+      <p id="pwMsg" class="text-sm text-center text-red-300 min-h-[20px] mb-2"></p>
+      <div class="flex gap-3">
+        <button type="submit" class="btn-action btn-slate-custom flex-1 py-3 text-[18px] font-bold cursor-pointer">כניסה</button>
+        <button type="button" data-close class="btn-action btn-outline-custom flex-1 py-3 text-[18px] font-bold cursor-pointer">סגור</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Admin list modal -->
+  <div id="listModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="listTitle">
+    <div class="modal-card wide">
+      <div class="flex items-center justify-between mb-3">
+        <h3 id="listTitle" class="text-[20px] font-extrabold text-goldText">רשימת אישורי הרשמה <span id="listCount" class="text-sm text-slate-300"></span></h3>
+        <button type="button" data-close class="text-slate-300 hover:text-white text-2xl leading-none cursor-pointer" aria-label="סגור">&times;</button>
+      </div>
+      <div class="overflow-auto max-h-[60vh] rounded-lg border border-[#243752]">
+        <table class="reg-table">
+          <thead><tr><th>#</th><th>שם מלא</th><th>בית ספר</th><th>נרשמתי</th><th>תאריך</th></tr></thead>
+          <tbody id="listBody"></tbody>
+        </table>
+      </div>
+      <button type="button" id="csvBtn" class="btn-action btn-slate-custom mt-4 w-full py-2.5 text-[16px] font-bold cursor-pointer">הורדה כ-CSV</button>
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD2T8UggW6tQ9nQYsLU0ZOfLU1dKY9XzbE",
+      authDomain: "tikhafaka.firebaseapp.com",
+      projectId: "tikhafaka",
+      storageBucket: "tikhafaka.firebasestorage.app",
+      messagingSenderId: "577428437973",
+      appId: "1:577428437973:web:6aa8c37b72468020f91b5c"
+    };
+    const COLLECTION = 'tommy_flyer_registrations';
+    const ADMIN_PASSWORD = '1234';
+
+    const configured = !firebaseConfig.apiKey.startsWith('YOUR_');
+    const db = configured ? getFirestore(initializeApp(firebaseConfig)) : null;
+
+    const $ = (id) => document.getElementById(id);
+    const open = (id) => $(id).classList.add('open');
+    const close = (id) => $(id).classList.remove('open');
+    document.querySelectorAll('.modal-backdrop').forEach((m) => {
+      m.addEventListener('click', (e) => { if (e.target === m || e.target.hasAttribute('data-close')) m.classList.remove('open'); });
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open')); });
+
+    // Registration form
+    $('openRegBtn').addEventListener('click', () => { $('regMsg').textContent = ''; open('regModal'); $('fName').focus(); });
+    $('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = $('regMsg'), btn = $('regSubmit');
+      if (!db) { msg.className = 'text-sm text-center text-red-300 min-h-[20px] mb-2'; msg.textContent = 'הטופס עדיין לא מחובר למסד הנתונים'; return; }
+      btn.disabled = true; msg.className = 'text-sm text-center text-slate-300 min-h-[20px] mb-2'; msg.textContent = 'שולח...';
+      try {
+        await addDoc(collection(db, COLLECTION), {
+          fullName: $('fName').value.trim(),
+          school: $('fSchool').value.trim(),
+          registered: document.querySelector('input[name=fReg]:checked').value,
+          createdAt: serverTimestamp()
+        });
+        msg.className = 'text-sm text-center text-green-300 min-h-[20px] mb-2';
+        msg.textContent = 'תודה! האישור התקבל.';
+        e.target.reset();
+        setTimeout(() => close('regModal'), 1600);
+      } catch (err) {
+        console.error(err);
+        msg.className = 'text-sm text-center text-red-300 min-h-[20px] mb-2';
+        msg.textContent = 'אירעה שגיאה בשליחה, נסו שוב.';
+      } finally { btn.disabled = false; }
+    });
+
+    // Admin
+    $('lockBtn').addEventListener('click', () => { $('pwInput').value = ''; $('pwMsg').textContent = ''; open('pwModal'); $('pwInput').focus(); });
+    let rows = [];
+    $('pwForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if ($('pwInput').value !== ADMIN_PASSWORD) { $('pwMsg').textContent = 'סיסמה שגויה'; return; }
+      close('pwModal');
+      const body = $('listBody');
+      body.innerHTML = '<tr><td colspan="5" class="text-center">טוען...</td></tr>';
+      $('listCount').textContent = '';
+      open('listModal');
+      if (!db) { body.innerHTML = '<tr><td colspan="5" class="text-center text-red-300">Firebase עדיין לא מחובר</td></tr>'; return; }
+      try {
+        const snap = await getDocs(query(collection(db, COLLECTION), orderBy('createdAt', 'desc')));
+        rows = snap.docs.map((d) => {
+          const x = d.data();
+          return { name: x.fullName || '', school: x.school || '', reg: x.registered || '', date: x.createdAt ? x.createdAt.toDate().toLocaleString('he-IL') : '' };
+        });
+        body.innerHTML = '';
+        rows.forEach((r, i) => {
+          const tr = document.createElement('tr');
+          [rows.length - i, r.name, r.school, r.reg, r.date].forEach((v) => { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); });
+          body.appendChild(tr);
+        });
+        if (!rows.length) body.innerHTML = '<tr><td colspan="5" class="text-center text-slate-400">אין רשומות עדיין</td></tr>';
+        $('listCount').textContent = '(' + rows.length + ')';
+      } catch (err) {
+        console.error(err);
+        body.innerHTML = '<tr><td colspan="5" class="text-center text-red-300">שגיאה בטעינה (בדקו את כללי Firestore)</td></tr>';
+      }
+    });
+    $('csvBtn').addEventListener('click', () => {
+      const esc = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+      const csv = '\uFEFF' + ['שם מלא,בית ספר,נרשמתי,תאריך'].concat(rows.map((r) => [r.name, r.school, r.reg, r.date].map(esc).join(','))).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'registrations.csv';
+      a.click();
+    });
   </script>
 </body>
 </html>
